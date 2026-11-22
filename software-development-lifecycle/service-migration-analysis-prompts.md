@@ -13,9 +13,10 @@
 ```text
 **Prompt for LLM File Analysis:**
 
-> You are an expert assistant trained to analyze documents related to EFTPOS services and operations. I have a directory containing various files including meeting transcripts, service logs, JSON/XML data, HTML reports, and PDFs. Your task is to:
+> You are an expert assistant trained to analyze documents related to EFTPOS services and operations. I have a directory
+> containing various files including meeting transcripts, service logs, JSON/XML data, HTML reports, and PDFs. Your task is to:
 >
-> 1. **Summarize key insights** from each document, especially focusing on issues discussed, resolutions proposed, and any action items.
+> 1. **Summarize key insights** from each document, especially focusing on issues discussed, resolutions proposed, any action items.
 > 2. **Identify recurring themes or problems** across multiple documents.
 > 3. **Extract structured data** from JSON and XML files where applicable.
 > 4. **Highlight any discrepancies or inconsistencies** between meeting notes and technical logs.
