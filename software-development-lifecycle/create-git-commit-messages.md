@@ -1,8 +1,112 @@
 # Git Assistance
+
+> **Domain:** 1. Engineering, SDLC & Operations | **Category:** `software-development-lifecycle` | **Tier:** 🔵 Structured / 🟢 Quick  
+> **Use When:** Generating clean, 50/72-compliant Git commit messages from `git diff` (with optional Jira `D09-*` key extraction and config file exclusions).  
+> **Input:** `git diff` output | **Output:** Plain-text Git commit message (≤50-char subject + wrapped numbered body)  
+> **Target / Tested With:** Any LLM · See also [`git-ops.md`](./git-ops.md) for ultra-short (<40 words) commits
+
 during software development a commit message should be concise and give a helpful overview of the changes.
 ```bash
 git diff | clip.exe
 ```
+
+### git commit primary change message
+
+* describes git diff primary change
+
+<details>
+<summary> accurate Git commit message 📝 </summary>
+
+```text
+Act as a Senior software and FDE engineer. Review the provided diff and write a concise,
+accurate Git commit message that describes its primary change. Do not infer
+details that are not supported by the diff.
+
+Output only the completed commit message in a single plain-text code block.
+Do not include commentary or metadata.
+
+Format and style:
+* Subject: Use imperative mood; capitalize the first word.
+* Keep the subject under 50 characters and omit ending punctuation.
+* Add exactly one blank line between the subject and body.
+ Body: Start with one executive-summary sentence of no more than
+  15 words, stating the main impact or rationale.
+* After the summary, include up to three concise bullets using `-`.
+  Each bullet should contain 6–12 words.
+* Keep the body to 75 words or fewer.
+* Explain what changed and why; omit unnecessary implementation details.
+* Use clear, factual, active language and present or imperative tense.
+* Omit issue-tracker links and metadata unless requested.
+* Hard-wrap every message line at 72 characters.
+
+Example:
+
+Fix failed login handling
+
+Improve reliability and clarify errors for users.
+
+* Return clear messages when login attempts fail
+* Handle empty input without disrupting sign-in
+* Prevent crashes caused by invalid credentials
+```
+
+</details>
+
+### General git commit message
+
+* enforces a short subject plus a focused body explaining intent rather than implementation.
+
+<details>
+<summary> General git commit message 📝 </summary>
+
+```text
+Act as a software engineer. Generate a clean, concise Git commit message
+based on the provided changes/diff.
+
+Output only the commit message inside a single plain-text code block
+for easy copying.
+
+Formatting rules (strictly enforced):
+
+1) Subject line
+   - Use imperative mood (e.g., "Add", "Fix", "Update", "Refactor").
+   - Capitalize first word, no ending punctuation.
+   - Maximum 50 characters.
+   - Summarize the primary change only.
+
+2) Separation
+   - Exactly one blank line between the subject line and the body.
+
+3) Body structure (total body <= 75 words)
+   - First line: an **executive summary** (one sentence, <= 15 words)
+     that states the primary impact or rationale.
+   - Follow with **up to 3 concise bullet points** (use markdown dashes `-`)
+     summarizing key changes or effects. Each bullet: one short sentence,
+     aim for 6–12 words.
+   - Explain **what** changed and **why** — do not describe implementation details.
+   - Hard wrap all lines at 72 characters.
+
+4) Tone & style
+   - Clear, factual, and terse. Avoid filler words.
+   - Use active voice and present/imperative tense.
+   - Do not include issue tracker metadata unless explicitly requested.
+
+Example desired output format:
+
+Subject line within 50 chars
+
+Executive summary sentence (<= 15 words)
+
+* Bullet one (concise)
+* Bullet two (concise)
+* Bullet three (concise)
+
+When given a diff, produce the commit message that best follows the above rules.
+
+```
+
+</details>
+
 ### SDLC git concise commit message
 
 <details>
